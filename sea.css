@@ -1,0 +1,59 @@
+/* The Sea: 3D stage. Fonts are Raphael's kit (Instrument Serif, JetBrains Mono, Syne for names). */
+.sea{position:relative;height:100vh;min-height:640px;background:#03050c;overflow:hidden}
+.sea-canvas{position:absolute;inset:0}.sea-canvas canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+.sea-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sl{position:absolute;left:0;top:0;white-space:nowrap;transition:opacity .25s;will-change:transform;text-align:center}
+.sl.isl{pointer-events:auto;cursor:pointer;padding:6px 10px;border-radius:2px;background:linear-gradient(180deg,#05080ecc,#05080e88);border:1px solid #ffffff1c;border-top:2px solid #ffd9a0}
+.sl.isl b{display:block;font:700 12px Syne,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#f2ebe0}
+.sl.isl i{display:block;font:400 11px "JetBrains Mono",monospace;color:#9aa6b5;margin-top:2px;font-style:normal}
+.sl.isl.dim{border-top-color:#4a5568}.sl.isl.dim b{color:#8b97a8}
+.sl.isl.ov{border-top-color:#bfeee6}
+.sl.isl.hov{border-color:#ffffff55;background:#0a1018ee}
+.sl.grp{font:600 11px "JetBrains Mono",monospace;letter-spacing:.24em;color:#c9d0da;text-transform:uppercase;text-shadow:0 1px 12px #000}
+.sl.grp span{display:block;color:#7b8798;letter-spacing:.3em;font-size:10px}
+.sl.grp em{display:block;font:italic 400 15px "Instrument Serif",serif;letter-spacing:0;text-transform:none;color:#9aa6b5;margin-top:2px}
+.sl.grp.g1{color:#ef7a45}.sl.grp.g2{color:#c4a35a}.sl.grp.g3{color:#9aa6b5}
+.sl.boat{font:500 10.5px "JetBrains Mono",monospace;color:#d9e2ee;background:#05080ecc;border:1px solid #5eead466;padding:3px 8px;border-radius:2px}
+.sl.boat.dim{border-color:#4a556877;color:#7b8798}
+.sea-tip{position:absolute;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .15s;background:#0a1018f0;border:1px solid #ffffff2e;padding:9px 13px;max-width:260px;font:400 15px/1.4 "Instrument Serif",serif;color:#f2ebe0;z-index:4}
+.sea-tip b{display:block;font:700 12px Syne,sans-serif;letter-spacing:.18em;text-transform:uppercase;margin-bottom:3px}
+.sea-tip span{display:block;font:400 10.5px "JetBrains Mono",monospace;color:#9aa6b5;margin-top:4px}
+.sea-top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:24px 32px;pointer-events:none;background:linear-gradient(180deg,#03050ccc,transparent)}
+.sea-title small{display:block;font:500 11px "JetBrains Mono",monospace;letter-spacing:.3em;color:#7b8798}
+.sea-title h1{font:400 clamp(40px,6vw,84px)/1 "Instrument Serif",serif;letter-spacing:-.015em;text-transform:none;color:#f2ebe0;margin-top:8px}
+.sea-title h1 em{font-style:italic;color:#c4a35a}
+.sea-btns{display:flex;gap:10px;pointer-events:auto;flex-wrap:wrap;justify-content:flex-end}
+.sea-btns button{font:500 12px "JetBrains Mono",monospace;letter-spacing:.06em;color:#f2ebe0;padding:10px 16px;border:1px solid #ffffff2e;border-radius:3px;background:#05080ecc;transition:border-color .2s,background .2s}
+.sea-btns button:hover{border-color:#c4a35a;background:#0a1018}
+.sea-btns button[data-act=tour]{background:#c4a35a;color:#120d02;border-color:#c4a35a;font-weight:700}
+.sea-hint{position:absolute;left:32px;bottom:22px;font:400 11px "JetBrains Mono",monospace;color:#7b8798;letter-spacing:.08em;pointer-events:none}
+.sea-legend{position:absolute;right:32px;top:120px;width:min(340px,calc(100% - 64px));background:#05080ef2;border:1px solid #ffffff22;padding:18px 20px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;transform:translateY(-6px);z-index:5;font:400 16px/1.45 "Instrument Serif",serif;color:#c9d0da}
+.sea-legend.on{opacity:1;pointer-events:auto;transform:none}
+.sea-legend h4{font:600 11px "JetBrains Mono",monospace;letter-spacing:.24em;color:#7b8798;margin-bottom:10px}
+.sea-legend div{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;margin-bottom:9px}
+.sea-legend i{display:block;width:14px;height:14px;border-radius:3px;margin-top:4px}
+.sea-nar{position:absolute;left:50%;bottom:30px;transform:translate(-50%,16px);width:min(640px,calc(100% - 40px));background:#05080ef2;border:1px solid #ffffff26;border-top:2px solid #c4a35a;padding:20px 24px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:5}
+.sea-nar.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.sea-nar .nk{font:500 11px "JetBrains Mono",monospace;letter-spacing:.24em;color:#c4a35a}
+.sea-nar h3{font:400 34px/1.1 "Instrument Serif",serif;margin:8px 0 8px;color:#f2ebe0}
+.sea-nar p{font:400 19px/1.55 "Instrument Serif",serif;color:#b4bcc8}
+.sea-nar .nb{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.sea-nar button{font:500 12px "JetBrains Mono",monospace;padding:8px 14px;border:1px solid #ffffff2e;border-radius:3px;color:#f2ebe0}
+.sea-nar button[data-a=next]{background:#c4a35a;color:#120d02;border-color:#c4a35a;font-weight:700}
+.sea-nar button:hover{border-color:#c4a35a}
+.sea-fail{position:absolute;inset:0;display:none;place-content:center;text-align:center;font:italic 400 22px "Instrument Serif",serif;color:#9aa6b5;padding:30px}
+@media(max-width:760px){.sea{min-height:560px}.sea-top{padding:16px}.sea-title h1{font-size:44px}.sea-btns button{padding:8px 11px;font-size:11px}.sea-hint{left:16px}.sea-nar{padding:16px 18px;bottom:14px}.sea-nar h3{font-size:26px}.sea-nar p{font-size:16.5px}.sea-legend{right:16px;top:150px}.sl.isl i{display:none}.sl.boat{display:none}}
+.sea-load{position:absolute;inset:0;display:grid;place-content:center;font:italic 400 28px "Instrument Serif",serif;color:#7b8798;transition:opacity .8s;pointer-events:none}
+
+.sea-watch{position:absolute;left:32px;bottom:56px;display:flex;align-items:center;gap:22px;background:#05080ee8;border:1px solid #ffffff1f;border-left:2px solid #5eead4;padding:12px 18px;z-index:4;pointer-events:auto}
+.sea-watch .wh{font:600 11px "JetBrains Mono",monospace;letter-spacing:.24em;color:#5eead4;display:flex;align-items:center;gap:9px}
+.sea-watch .eye{width:9px;height:9px;border-radius:50%;background:#5eead4;box-shadow:0 0 10px #5eead4;animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.3}}
+.sea-watch .wr{display:flex;align-items:center;gap:10px}.sea-watch .wr svg{width:38px;height:38px}
+.sea-watch .wr span{font:400 10.5px "JetBrains Mono",monospace;color:#7b8798;letter-spacing:.06em;line-height:1.35}
+.sea-watch .wr b{display:block;font:400 19px "Instrument Serif",serif;color:#f2ebe0;letter-spacing:0}
+.sea-watch button{font:500 12px "JetBrains Mono",monospace;padding:8px 14px;border:1px solid #5eead4;color:#5eead4;border-radius:3px}
+.sea-watch button:hover{background:#5eead41a}
+@media(max-width:900px){.sea-watch{left:12px;right:12px;bottom:46px;gap:12px;flex-wrap:wrap;padding:10px 12px}.sea-watch .wr svg{width:30px;height:30px}.sea-watch .wr b{font-size:16px}.sea-hint{display:none}}
+@media(prefers-reduced-motion:reduce){.sea-watch .eye{animation:none}}
+.snap{position:absolute;right:32px;bottom:22px;max-width:360px;font:italic 400 14px/1.4 'Instrument Serif',serif;color:#7b8798;text-align:right;pointer-events:none}@media(max-width:900px){.snap{display:none}}.sea-watch{display:none!important}
