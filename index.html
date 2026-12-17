@@ -432,7 +432,7 @@ function rowEl(state, a, b, pill) { return el("div", "row", '<span class="dot ' 
 function drawLists() {
   const o = $("#open"); o.innerHTML = "";
   if (!D.open.length) o.appendChild(rowEl("ok", "Nothing needs you right now.", "If something does, it shows here with what to do and is sent to your phone.", "clear"));
-  D.open.forEach(x => o.appendChild(rowEl("bad", x.say, "You need to do: " + x.need + " (" + x.project + ")", "needs you")));
+  D.open.forEach(x => o.appendChild(rowEl("bad", "Status: " + x.say, "Action: " + x.need + " (" + x.project + ")", "needs you")));
   const w = $("#watch"); w.innerHTML = "";
   D.watch.forEach(x => { const r = rowEl(x.goal ? "warn" : "warn", x.label, x.detail + " (" + x.project + ")", x.goal ? "goal not met" : "watching"); w.appendChild(r); });
   const h = $("#heals"); h.innerHTML = "";
@@ -470,7 +470,7 @@ function openScene(k, x, y) {
     const list = cs.filter(c => c.kind === kind); if (!list.length) return;
     const ok = list.filter(c => c.ok === true).length;
     h += '<div class="kind">' + { uptime: "Is it running", quality: "Are its decisions right", outcome: "Does it help" }[kind] + " · " + ok + " of " + list.length + " passing</div>";
-    list.forEach(c => { const s = cstate(c); h += '<div class="chk"><span class="dot ' + s + '"></span><div><div class="a">' + esc(c.label) + '</div><div class="b">' + esc(c.detail || "") + "</div>" + (c.ok === false && c.need && c.need !== "nothing" ? '<div class="need">You need to do: ' + esc(c.need) + "</div>" : "") + ((c.healed || []).length ? '<div class="b" style="color:var(--ok)">Fixed by itself: ' + esc(c.healed.join(", ")) + "</div>" : "") + ((c.tried || []).length ? '<div class="b">Tried: ' + esc(c.tried.join(", ")) + "</div>" : "") + '</div><div class="v">' + (c.ok === null ? '<span class="pill none">' + (c.paused ? "paused" : "not measured") + "</span>" : s === "warn" ? '<span class="pill warn">' + esc(c.shown) + (c.goal_text ? " (goal)" : " (watch)") + "</span>" : esc(c.shown || "")) + "</div></div>"; });
+    list.forEach(c => { const s = cstate(c); h += '<div class="chk"><span class="dot ' + s + '"></span><div><div class="a">' + esc(c.label) + '</div><div class="b">' + esc(c.detail || "") + "</div>" + (c.ok === false && c.say ? '<div class="b">Status: ' + esc(c.say) + "</div>" : "") + (c.ok === false && c.need && c.need !== "nothing" ? '<div class="need">Action: ' + esc(c.need) + "</div>" : "") + ((c.healed || []).length ? '<div class="b" style="color:var(--ok)">Fixed by itself: ' + esc(c.healed.join(", ")) + "</div>" : "") + ((c.tried || []).length ? '<div class="b">Tried: ' + esc(c.tried.join(", ")) + "</div>" : "") + '</div><div class="v">' + (c.ok === null ? '<span class="pill none">' + (c.paused ? "paused" : "not measured") + "</span>" : s === "warn" ? '<span class="pill warn">' + esc(c.shown) + (c.goal_text ? " (goal)" : " (watch)") + "</span>" : esc(c.shown || "")) + "</div></div>"; });
   });
   const ev = D.timeline.filter(e => e.project === (k === "reels" ? "reels" : k === "overseer" ? "overseer" : k)).slice(0, 6);
   if (ev.length) { h += '<div class="kind">Latest in the timeline</div>'; ev.forEach(e => h += '<div class="chk"><span class="dot none"></span><div><div class="a">' + esc(e.title) + '</div><div class="b">' + esc(e.date) + " · " + esc(e.source) + "</div></div><div></div></div>"); }
